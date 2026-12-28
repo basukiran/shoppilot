@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 REQUIRED_COLUMNS = {
+    "book_feedback": {"id", "user_id", "product_id", "rating", "comment", "created_at"},
     "users": {"id", "name", "email", "phone", "password_hash", "role", "created_at"},
     "products": {
         "id", "name", "category", "price", "rating", "stock", "description",
@@ -52,6 +53,8 @@ REQUIRED_COLUMNS = {
 
 # source table, source column, referenced table, referenced column
 REQUIRED_FOREIGN_KEYS = {
+    ("book_feedback", "user_id", "users", "id"),
+    ("book_feedback", "product_id", "products", "id"),
     ("orders", "product_id", "products", "id"),
     ("orders", "user_id", "users", "id"),
     ("order_items", "order_id", "orders", "id"),

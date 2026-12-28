@@ -934,6 +934,75 @@ def ensure_rental_access(rental, current_user):
 # PRODUCTS
 # --------------------------------------------------
 
+class BookFeedbackRequest(BaseModel):
+    rating: int = Field(ge=1, le=5)
+    comment: str = Field(min_length=1, max_length=1000)
+
+
+@app.get("/feedback")
+def list_book_feedback():
+    conn = get_connection()
+    try:
+        rows = conn.execute("""
+            SELECT f.id, f.product_id, f.rating, f.comment, f.created_at,
+                   u.name AS reviewer_name, p.name AS book_name, p.cover_image
+            FROM book_feedback f JOIN users u ON u.id = f.user_id
+            JOIN products p ON p.id = f.product_id
+            WHERE p.is_book = 1 ORDER BY f.created_at DESC, f.id DESC
+        """).fetchall()
+        return [{**dict(row), "reviewer_name": (row["reviewer_name"].split() or ["Reader"])[0]} for row in rows]
+    finally:
+        conn.close()
+
+
+@app.get("/feedback/mine")
+def my_book_feedback(request: Request):
+    user = require_current_user(request)
+    conn = get_connection()
+    try:
+        rows = conn.execute("SELECT product_id, rating, comment FROM book_feedback WHERE user_id = ?", (user["id"],)).fetchall()
+        return [dict(row) for row in rows]
+    finally:
+        conn.close()
+
+
+@app.post("/feedback/{product_id}")
+def save_book_feedback(product_id: str, body: BookFeedbackRequest, request: Request):
+    user = require_current_user(request)
+    enforce_rate_limit(request, "book-feedback", 10, 60)
+    product_id = normalize_product_id(product_id, field_name="product_id")
+    comment = body.comment.strip()
+    if not comment:
+        raise HTTPException(status_code=400, detail="Please enter your feedback.")
+    conn = get_connection()
+    try:
+        if not conn.execute("SELECT id FROM products WHERE id = ? AND is_book = 1", (product_id,)).fetchone():
+            raise HTTPException(status_code=404, detail="Book not found")
+        conn.execute("""
+            INSERT INTO book_feedback (user_id, product_id, rating, comment)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT (user_id, product_id) DO UPDATE SET
+                rating = excluded.rating, comment = excluded.comment, created_at = CURRENT_TIMESTAMP
+        """, (user["id"], product_id, body.rating, comment))
+        conn.commit()
+        return {"success": True}
+    finally:
+        conn.close()
+
+
+@app.delete("/feedback/{product_id}")
+def delete_book_feedback(product_id: str, request: Request):
+    user = require_current_user(request)
+    product_id = normalize_product_id(product_id, field_name="product_id")
+    conn = get_connection()
+    try:
+        conn.execute("DELETE FROM book_feedback WHERE user_id = ? AND product_id = ?", (user["id"], product_id))
+        conn.commit()
+        return {"success": True}
+    finally:
+        conn.close()
+
+
 @app.get("/favorites")
 def get_favorites(request: Request):
     user = require_current_user(request)

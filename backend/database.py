@@ -209,6 +209,21 @@ def init_db():
 
         conn = _get_pg_connection()
         try:
+            # Apply the additive feedback migration before checking the schema.
+            # The transaction lock serializes simultaneous application starts.
+            with conn._conn:
+                with conn._conn.cursor() as cursor:
+                    cursor.execute("SELECT pg_advisory_xact_lock(%s)", (764219004,))
+                    cursor.execute("SELECT to_regclass('book_feedback')")
+                    if cursor.fetchone()[0] is None:
+                        migration = Path(__file__).parent / "migrations" / "postgresql" / "004_book_feedback.sql"
+                        cursor.execute(migration.read_text(encoding="utf-8"))
+                    cursor.execute("SELECT to_regclass('_migrations')")
+                    if cursor.fetchone()[0] is not None:
+                        cursor.execute(
+                            "INSERT INTO _migrations (filename) VALUES (%s) ON CONFLICT (filename) DO NOTHING",
+                            ("004_book_feedback.sql",),
+                        )
             problems = verify_postgresql_schema(conn._conn)
         finally:
             conn.close()
@@ -288,6 +303,18 @@ def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
             product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(user_id, product_id)
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS book_feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+            rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+            comment TEXT NOT NULL CHECK (length(comment) BETWEEN 1 AND 1000),
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             UNIQUE(user_id, product_id)
         )

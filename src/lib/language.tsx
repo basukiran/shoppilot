@@ -3,6 +3,18 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type SiteLanguage = 'en' | 'kn' | 'hi';
 
 const KANNADA: Record<string, string> = {
+  'Customer Feedback': 'ಓದುಗರ ಪ್ರತಿಕ್ರಿಯೆ',
+  'Share your reading experience and discover what other readers think.': 'ನಿಮ್ಮ ಓದಿನ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಇತರ ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳನ್ನು ತಿಳಿಯಿರಿ.',
+  'Write a book review': 'ಪುಸ್ತಕದ ವಿಮರ್ಶೆ ಬರೆಯಿರಿ',
+  'Sign in to review': 'ವಿಮರ್ಶಿಸಲು ಸೈನ್ ಇನ್ ಮಾಡಿ',
+  'Choose a book': 'ಪುಸ್ತಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+  'Your rating': 'ನಿಮ್ಮ ರೇಟಿಂಗ್',
+  'Your feedback': 'ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ',
+  'Save feedback': 'ಪ್ರತಿಕ್ರಿಯೆ ಉಳಿಸಿ',
+  'Delete my feedback': 'ನನ್ನ ಪ್ರತಿಕ್ರಿಯೆ ಅಳಿಸಿ',
+  'Reader reviews': 'ಓದುಗರ ವಿಮರ್ಶೆಗಳು',
+  'Filter by book': 'ಪುಸ್ತಕದ ಪ್ರಕಾರ ಆಯ್ಕೆಮಾಡಿ',
+  'No feedback yet. Be the first to share your thoughts.': 'ಇನ್ನೂ ಪ್ರತಿಕ್ರಿಯೆಗಳಿಲ್ಲ. ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವನ್ನು ಮೊದಲು ಹಂಚಿಕೊಳ್ಳಿ.',
   'Home': 'ಮುಖಪುಟ',
   'My Account': 'ನನ್ನ ಖಾತೆ',
   'Customers': 'ಗ್ರಾಹಕರು',
@@ -178,6 +190,18 @@ const KANNADA: Record<string, string> = {
 };
 
 const HINDI: Record<string, string> = {
+  'Customer Feedback': 'पाठकों की प्रतिक्रिया',
+  'Share your reading experience and discover what other readers think.': 'अपना पढ़ने का अनुभव साझा करें और अन्य पाठकों की राय जानें।',
+  'Write a book review': 'पुस्तक की समीक्षा लिखें',
+  'Sign in to review': 'समीक्षा के लिए साइन इन करें',
+  'Choose a book': 'पुस्तक चुनें',
+  'Your rating': 'आपकी रेटिंग',
+  'Your feedback': 'आपकी प्रतिक्रिया',
+  'Save feedback': 'प्रतिक्रिया सहेजें',
+  'Delete my feedback': 'मेरी प्रतिक्रिया हटाएँ',
+  'Reader reviews': 'पाठकों की समीक्षाएँ',
+  'Filter by book': 'पुस्तक के अनुसार चुनें',
+  'No feedback yet. Be the first to share your thoughts.': 'अभी कोई प्रतिक्रिया नहीं है। अपनी राय सबसे पहले साझा करें।',
   'Home': 'होम',
   'My Account': 'मेरा खाता',
   'Customers': 'ग्राहक',

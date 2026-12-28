@@ -10,6 +10,7 @@ import {
   UserRound,
   Heart,
   Users,
+  MessageSquareText,
 } from 'lucide-react';
 import type { ViewKey } from '@/types';
 import { useLanguage } from '@/lib/language';
@@ -34,6 +35,12 @@ const navItems: NavItem[] = [
     key: 'authors',
     label: 'Authors',
     icon: BookOpen,
+    group: 'main',
+  },
+  {
+    key: 'feedback',
+    label: 'Customer Feedback',
+    icon: MessageSquareText,
     group: 'main',
   },
   {

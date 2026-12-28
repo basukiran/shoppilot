@@ -32,6 +32,7 @@ import { useLanguage, type SiteLanguage } from '@/lib/language';
 type ViewKey =
   | 'dashboard'
   | 'authors'
+  | 'feedback'
   | 'account'
   | 'favorites'
   | 'ai-buyer'
@@ -61,6 +62,10 @@ interface BackendNotification {
 // ---------------------------------------------------------------------------
 
 const titles: Record<ViewKey, { title: string; subtitle: string }> = {
+  feedback: {
+    title: 'Customer Feedback',
+    subtitle: 'Read and share book reviews',
+  },
   authors: {
     title: 'Authors',
     subtitle: 'Meet the writers and thinkers behind our books',
