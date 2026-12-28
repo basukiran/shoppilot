@@ -1,25 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mail, X } from 'lucide-react';
 
 export function TeamAnnouncement() {
   const [visible, setVisible] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem('jnana-team-announcement-dismissed')) return;
-    } catch { /* Storage can be unavailable in private browsing. */ }
     const timer = window.setTimeout(() => setVisible(true), 5000);
     return () => window.clearTimeout(timer);
   }, []);
 
-  function dismiss() {
-    setVisible(false);
-    try { sessionStorage.setItem('jnana-team-announcement-dismissed', 'true'); } catch { /* Optional storage. */ }
-  }
+  useEffect(() => {
+    if (!visible) return;
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setVisible(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [visible]);
+
+  function dismiss() { setVisible(false); }
 
   if (!visible) return null;
   return (
-    <aside aria-label="Join our team announcement" className="team-announcement">
+    <div className="team-announcement-backdrop">
+    <aside role="dialog" aria-label="Join our team announcement" className="team-announcement">
       <svg className="team-announcement__person" viewBox="0 0 110 150" aria-hidden="true">
         <ellipse cx="55" cy="143" rx="40" ry="6" fill="#311541" opacity=".16" />
         <path d="M36 94l-4 42 15 2 9-36 8 36 15-2-5-44z" fill="#49305f" />
@@ -35,12 +39,13 @@ export function TeamAnnouncement() {
         <path d="M46 60l9 12 10-12" fill="none" stroke="#ffd1a0" strokeWidth="3" />
       </svg>
       <div className="team-announcement__content">
-        <button type="button" className="team-announcement__close" onClick={dismiss} aria-label="Close announcement"><X size={18} /></button>
+        <button ref={closeRef} type="button" className="team-announcement__close" onClick={dismiss} aria-label="Close announcement"><X size={18} /></button>
         <span className="team-announcement__eyebrow">Jnana Nidhi announcement</span>
         <h2>Join our team!</h2>
         <p>Team membership is free. Get in touch to learn how to join.</p>
         <a href="https://wa.me/919071111074?text=I%20would%20like%20to%20join%20the%20Jnana%20Nidhi%20team" target="_blank" rel="noopener noreferrer"><Mail size={16} /> Contact us</a>
       </div>
     </aside>
+    </div>
   );
 }

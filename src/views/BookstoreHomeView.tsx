@@ -27,7 +27,6 @@ import { RentalGuidelinesSection } from '@/components/RentalGuidelinesSection';
 import { BookCombosSection } from '@/components/BookCombosSection';
 import { AuthorByline } from '@/components/AuthorByline';
 import { BookDetailsDialog } from '@/components/BookDetailsDialog';
-import { TeamAnnouncement } from '@/components/TeamAnnouncement';
 import { useLanguage } from '@/lib/language';
 
 interface BookstoreHomeViewProps {
@@ -160,7 +159,6 @@ export function BookstoreHomeView({
 
   return (
     <div className="bookstore-home">
-      <TeamAnnouncement />
       <section className="bookstore-hero relative overflow-hidden" onPointerMove={moveStorybookScene} onPointerLeave={resetStorybookScene}>
         <div className="storybook-world" aria-hidden="true">
           <svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" className="storybook-world__art">

@@ -5,6 +5,7 @@ import { Topbar } from '@/components/layout/Topbar';
 
 import { BookstoreHomeView } from '@/views/BookstoreHomeView';
 import { BookVisionIntro } from '@/components/BookVisionIntro';
+import { TeamAnnouncement } from '@/components/TeamAnnouncement';
 import { AccountView } from '@/views/AccountView';
 import { AIBuyerView } from '@/views/AIBuyerView';
 import { OrdersView } from '@/views/OrdersView';
@@ -405,6 +406,7 @@ function App() {
   return (
     <>
       {showIntro && <BookVisionIntro onFinish={finishIntro} />}
+      {!showIntro && <TeamAnnouncement />}
 
       <div
         aria-hidden={showIntro}
