@@ -3121,6 +3121,51 @@
   text-transform: uppercase;
   text-shadow: 0 3px 0 rgba(255,255,255,.35),0 12px 30px rgba(79,37,87,.12);
 }
+
+.team-announcement {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  width: min(440px, calc(100vw - 28px));
+  pointer-events: none;
+  animation: team-card-enter .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.team-announcement__person {
+  width: 88px;
+  flex: 0 0 88px;
+  margin-right: -8px;
+  animation: team-person-enter .7s cubic-bezier(.2,.8,.2,1) both;
+  transform-origin: bottom center;
+}
+.team-announcement__content {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  pointer-events: auto;
+  padding: 17px 32px 17px 18px;
+  border: 1px solid #e0b1cf;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff7ef, #f4d8ee);
+  color: #351642;
+  box-shadow: 0 12px 36px rgba(48, 18, 56, .24);
+}
+.team-announcement__close { position: absolute; top: 8px; right: 8px; padding: 5px; border-radius: 50%; color: #53345d; }
+.team-announcement__eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #764478; }
+.team-announcement__content h2 { margin-top: 3px; font-size: 23px; line-height: 1.15; font-weight: 800; }
+.team-announcement__content p { margin-top: 5px; font-size: 13px; line-height: 1.45; }
+.team-announcement__content a { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; border-radius: 999px; padding: 8px 13px; background: #482052; color: white; font-size: 13px; font-weight: 700; }
+@keyframes team-card-enter { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes team-person-enter { 0% { opacity: 0; transform: translateX(-45px) rotate(-12deg); } 70% { transform: translateX(4px) rotate(3deg); } 100% { opacity: 1; transform: none; } }
+@media (max-width: 480px) {
+  .team-announcement__person { width: 66px; flex-basis: 66px; }
+  .team-announcement__content { padding: 13px 28px 13px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-announcement, .team-announcement__person { animation: none; }
+}
 .bookstore-hero__manifesto {
   color: #4b2a55;
   font-size: clamp(1.15rem,2vw,1.65rem);
