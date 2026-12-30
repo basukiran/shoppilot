@@ -2,6 +2,7 @@ export type ViewKey =
   | 'dashboard'
   | 'authors'
   | 'feedback'
+  | 'members'
   | 'account'
   | 'favorites'
   | 'ai-buyer'

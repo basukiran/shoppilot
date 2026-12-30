@@ -970,6 +970,25 @@ def join_team(request: Request):
         conn.close()
 
 
+@app.get("/team/members")
+def list_team_members(request: Request, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
+    require_current_user(request)
+    conn = get_connection()
+    try:
+        rows = conn.execute("""
+            SELECT u.name, m.created_at FROM team_members m
+            JOIN users u ON u.id = m.user_id
+            ORDER BY m.created_at DESC, m.id DESC LIMIT ? OFFSET ?
+        """, (limit, offset)).fetchall()
+        total = conn.execute("SELECT COUNT(*) AS count FROM team_members").fetchone()["count"]
+        return {
+            "total": total,
+            "members": [{"name": (row["name"].split() or ["Member"])[0], "joined_at": row["created_at"]} for row in rows],
+        }
+    finally:
+        conn.close()
+
+
 @app.get("/feedback")
 def list_book_feedback():
     conn = get_connection()

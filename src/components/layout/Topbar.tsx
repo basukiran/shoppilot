@@ -34,6 +34,7 @@ type ViewKey =
   | 'dashboard'
   | 'authors'
   | 'feedback'
+  | 'members'
   | 'account'
   | 'favorites'
   | 'ai-buyer'
@@ -63,6 +64,7 @@ interface BackendNotification {
 // ---------------------------------------------------------------------------
 
 const titles: Record<ViewKey, { title: string; subtitle: string }> = {
+  members: { title: 'Members', subtitle: 'The Jnana Nidhi member directory' },
   feedback: {
     title: 'Customer Feedback',
     subtitle: 'Read and share book reviews',

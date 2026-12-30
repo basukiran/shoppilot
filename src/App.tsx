@@ -21,6 +21,7 @@ import { FavoritesView } from '@/views/FavoritesView';
 import { CustomersView } from '@/views/CustomersView';
 import { AuthorsView } from '@/views/AuthorsView';
 import { FeedbackView } from '@/views/FeedbackView';
+import { MembersView } from '@/views/MembersView';
 
 import type { Product } from '@/types';
 import type { AccountUser } from '@/types';
@@ -31,6 +32,7 @@ type ViewKey =
   | 'dashboard'
   | 'authors'
   | 'feedback'
+  | 'members'
   | 'account'
   | 'favorites'
   | 'ai-buyer'
@@ -522,6 +524,7 @@ function App() {
             )}
 
             {view === 'feedback' && <FeedbackView user={accountUser} onSignIn={() => navigate('account')} />}
+            {view === 'members' && <MembersView user={accountUser} onSignIn={() => navigate('account')} onJoin={() => setTeamDialogOpen(true)} />}
 
             {view === 'account' && (
               <AccountView

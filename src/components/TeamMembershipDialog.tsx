@@ -38,7 +38,7 @@ export function TeamMembershipDialog({ user, membership, onUpdate, onClose, onSi
       <button ref={closeRef} type="button" onClick={onClose} aria-label="Close membership" className="absolute right-4 top-4 rounded-full p-2"><X size={20} /></button>
       <Users size={32} className="text-[#9d438b]" />
       <h2 id="team-dialog-title" className="mt-3 text-2xl font-bold">Jnana Nidhi Members</h2>
-      <p className="mt-2 text-sm leading-6">Join the Jnana Nidhi team for free. Your existing account will be registered as a member.</p>
+      <p className="mt-2 text-sm leading-6">Join the Jnana Nidhi team for free. Your first name and join date will appear in the member directory for signed-in users.</p>
       <p className="mt-3 font-semibold">{membership ? `${membership.count} registered members` : 'Member count unavailable'}</p>
       {membership?.joined ? <p role="status" className="mt-4 rounded-xl bg-[#ead7ed] p-3 font-semibold">You are registered as a Jnana Nidhi member.</p> : (
         <button type="button" disabled={busy} onClick={user ? join : onSignIn} className="mt-4 rounded-xl bg-[#482052] px-5 py-3 font-semibold text-white disabled:opacity-50">{busy ? 'Registering…' : user ? 'Register for free' : 'Sign in to register'}</button>

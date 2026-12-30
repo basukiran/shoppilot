@@ -3,6 +3,16 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type SiteLanguage = 'en' | 'kn' | 'hi';
 
 const KANNADA: Record<string, string> = {
+  'Members': 'ಸದಸ್ಯರು',
+  'Jnana Nidhi Members': 'ಜ್ಞಾನ ನಿಧಿ ಸದಸ್ಯರು',
+  'Meet the registered members of the Jnana Nidhi team.': 'ಜ್ಞಾನ ನಿಧಿ ತಂಡದ ನೋಂದಾಯಿತ ಸದಸ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ.',
+  'registered members': 'ನೋಂದಾಯಿತ ಸದಸ್ಯರು',
+  'Sign in to view the member directory.': 'ಸದಸ್ಯರ ಪಟ್ಟಿಯನ್ನು ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.',
+  'Sign in': 'ಸೈನ್ ಇನ್',
+  'Register as member': 'ಸದಸ್ಯರಾಗಿ ನೋಂದಾಯಿಸಿ',
+  'No members have registered yet.': 'ಇನ್ನೂ ಯಾರೂ ನೋಂದಾಯಿಸಿಲ್ಲ.',
+  'Joined': 'ಸೇರಿದ ದಿನ',
+  'Load more': 'ಇನ್ನಷ್ಟು ಲೋಡ್ ಮಾಡಿ',
   'Customer Feedback': 'ಓದುಗರ ಪ್ರತಿಕ್ರಿಯೆ',
   'Share your reading experience and discover what other readers think.': 'ನಿಮ್ಮ ಓದಿನ ಅನುಭವ ಹಂಚಿಕೊಳ್ಳಿ ಮತ್ತು ಇತರ ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳನ್ನು ತಿಳಿಯಿರಿ.',
   'Write a book review': 'ಪುಸ್ತಕದ ವಿಮರ್ಶೆ ಬರೆಯಿರಿ',
@@ -190,6 +200,16 @@ const KANNADA: Record<string, string> = {
 };
 
 const HINDI: Record<string, string> = {
+  'Members': 'सदस्य',
+  'Jnana Nidhi Members': 'ज्ञान निधि के सदस्य',
+  'Meet the registered members of the Jnana Nidhi team.': 'ज्ञान निधि टीम के पंजीकृत सदस्यों से मिलें।',
+  'registered members': 'पंजीकृत सदस्य',
+  'Sign in to view the member directory.': 'सदस्यों की सूची देखने के लिए साइन इन करें।',
+  'Sign in': 'साइन इन',
+  'Register as member': 'सदस्य के रूप में पंजीकरण करें',
+  'No members have registered yet.': 'अभी तक कोई सदस्य पंजीकृत नहीं है।',
+  'Joined': 'जुड़ने की तारीख',
+  'Load more': 'और देखें',
   'Customer Feedback': 'पाठकों की प्रतिक्रिया',
   'Share your reading experience and discover what other readers think.': 'अपना पढ़ने का अनुभव साझा करें और अन्य पाठकों की राय जानें।',
   'Write a book review': 'पुस्तक की समीक्षा लिखें',

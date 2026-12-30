@@ -44,6 +44,12 @@ const navItems: NavItem[] = [
     group: 'main',
   },
   {
+    key: 'members',
+    label: 'Members',
+    icon: Users,
+    group: 'main',
+  },
+  {
     key: 'account',
     label: 'My Account',
     icon: UserRound,
