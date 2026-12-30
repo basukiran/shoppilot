@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Sparkles,
   UserRound,
+  Users,
   X,
 } from 'lucide-react';
 
@@ -176,6 +177,8 @@ function relativeTime(dateStr: string): string {
 
 export function Topbar({
   view,
+  teamCount,
+  onTeam,
   onMenu,
   user,
   onAccount,
@@ -183,6 +186,8 @@ export function Topbar({
   onNavigate,
 }: {
   view: ViewKey;
+  teamCount: number | null;
+  onTeam: () => void;
   onMenu: () => void;
   user: AccountUser | null;
   onAccount: () => void;
@@ -409,6 +414,13 @@ export function Topbar({
           {subtitle}
         </p>
       </div>
+
+      <button type="button" onClick={onTeam} aria-label={`Jnana Nidhi members${teamCount === null ? '' : `: ${teamCount}`}`}
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#d8acd4] bg-[#fae5f4] px-2.5 py-2 text-xs font-bold text-[#512358] hover:bg-[#f3d4ed] sm:px-3">
+        <Users className="h-4 w-4" />
+        <span className="hidden xl:inline">Members</span>
+        <span>{teamCount ?? '—'}</span>
+      </button>
 
       <label className="sr-only" htmlFor="site-language">{t('Language')}</label>
       <select

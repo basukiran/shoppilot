@@ -939,6 +939,37 @@ class BookFeedbackRequest(BaseModel):
     comment: str = Field(min_length=1, max_length=1000)
 
 
+@app.get("/team/membership")
+def get_team_membership(request: Request):
+    try:
+        user = optional_current_user(request)
+    except HTTPException as exc:
+        if exc.status_code != 401:
+            raise
+        user = None
+    conn = get_connection()
+    try:
+        count = conn.execute("SELECT COUNT(*) AS count FROM team_members").fetchone()["count"]
+        joined = bool(user and conn.execute("SELECT id FROM team_members WHERE user_id = ?", (user["id"],)).fetchone())
+        return {"count": count, "joined": joined}
+    finally:
+        conn.close()
+
+
+@app.post("/team/membership")
+def join_team(request: Request):
+    user = require_current_user(request)
+    enforce_rate_limit(request, "team-join", 10, 60)
+    conn = get_connection()
+    try:
+        conn.execute("INSERT INTO team_members (user_id) VALUES (?) ON CONFLICT (user_id) DO NOTHING", (user["id"],))
+        conn.commit()
+        count = conn.execute("SELECT COUNT(*) AS count FROM team_members").fetchone()["count"]
+        return {"count": count, "joined": True}
+    finally:
+        conn.close()
+
+
 @app.get("/feedback")
 def list_book_feedback():
     conn = get_connection()

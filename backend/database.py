@@ -218,11 +218,19 @@ def init_db():
                     if cursor.fetchone()[0] is None:
                         migration = Path(__file__).parent / "migrations" / "postgresql" / "004_book_feedback.sql"
                         cursor.execute(migration.read_text(encoding="utf-8"))
+                    cursor.execute("SELECT to_regclass('team_members')")
+                    if cursor.fetchone()[0] is None:
+                        migration = Path(__file__).parent / "migrations" / "postgresql" / "005_team_members.sql"
+                        cursor.execute(migration.read_text(encoding="utf-8"))
                     cursor.execute("SELECT to_regclass('_migrations')")
                     if cursor.fetchone()[0] is not None:
                         cursor.execute(
                             "INSERT INTO _migrations (filename) VALUES (%s) ON CONFLICT (filename) DO NOTHING",
                             ("004_book_feedback.sql",),
+                        )
+                        cursor.execute(
+                            "INSERT INTO _migrations (filename) VALUES (%s) ON CONFLICT (filename) DO NOTHING",
+                            ("005_team_members.sql",),
                         )
             problems = verify_postgresql_schema(conn._conn)
         finally:
@@ -317,6 +325,14 @@ def init_db():
             comment TEXT NOT NULL CHECK (length(comment) BETWEEN 1 AND 1000),
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             UNIQUE(user_id, product_id)
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS team_members (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
 

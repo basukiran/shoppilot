@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, X } from 'lucide-react';
+import { UserPlus, X } from 'lucide-react';
 
-export function TeamAnnouncement() {
+export function TeamAnnouncement({ onJoin }: { onJoin: () => void }) {
   const [visible, setVisible] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -43,7 +43,7 @@ export function TeamAnnouncement() {
         <span className="team-announcement__eyebrow">Jnana Nidhi announcement</span>
         <h2>Join our team!</h2>
         <p>Team membership is free. Get in touch to learn how to join.</p>
-        <a href="https://wa.me/919071111074?text=I%20would%20like%20to%20join%20the%20Jnana%20Nidhi%20team" target="_blank" rel="noopener noreferrer"><Mail size={16} /> Contact us</a>
+        <button type="button" className="team-announcement__join" onClick={() => { dismiss(); onJoin(); }}><UserPlus size={16} /> Register as member</button>
       </div>
     </aside>
     </div>

@@ -6,6 +6,7 @@ import { Topbar } from '@/components/layout/Topbar';
 import { BookstoreHomeView } from '@/views/BookstoreHomeView';
 import { BookVisionIntro } from '@/components/BookVisionIntro';
 import { TeamAnnouncement } from '@/components/TeamAnnouncement';
+import { TeamMembershipDialog, type TeamMembership } from '@/components/TeamMembershipDialog';
 import { AccountView } from '@/views/AccountView';
 import { AIBuyerView } from '@/views/AIBuyerView';
 import { OrdersView } from '@/views/OrdersView';
@@ -65,6 +66,22 @@ function App() {
   const [showIntro, setShowIntro] = useState(shouldPlayIntro);
   const [view, setView] = useState<ViewKey>('dashboard');
   const [accountUser, setAccountUser] = useState<AccountUser | null>(null);
+  const [teamMembership, setTeamMembership] = useState<TeamMembership | null>(null);
+  const [teamDialogOpen, setTeamDialogOpen] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const refresh = () => {
+      apiFetch('/team/membership').then(async (response) => {
+        if (!response.ok) throw new Error('Member count unavailable');
+        const data = await response.json() as TeamMembership;
+        if (active) setTeamMembership(data);
+      }).catch(() => { if (active) setTeamMembership(null); });
+    };
+    refresh();
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener('focus', refresh);
+    return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', refresh); };
+  }, [accountUser?.id]);
   const [authLoading, setAuthLoading] = useState(true);
   const [favoriteBooks, setFavoriteBooks] = useState<Product[]>([]);
   const [favoritesLoading, setFavoritesLoading] = useState(false);
@@ -406,7 +423,10 @@ function App() {
   return (
     <>
       {showIntro && <BookVisionIntro onFinish={finishIntro} />}
-      {!showIntro && <TeamAnnouncement />}
+      {!showIntro && <TeamAnnouncement onJoin={() => setTeamDialogOpen(true)} />}
+      {teamDialogOpen && <TeamMembershipDialog user={accountUser} membership={teamMembership}
+        onUpdate={setTeamMembership} onClose={() => setTeamDialogOpen(false)}
+        onSignIn={() => { setTeamDialogOpen(false); navigate('account'); }} />}
 
       <div
         aria-hidden={showIntro}
@@ -457,6 +477,8 @@ function App() {
         {/* TOPBAR */}
         <Topbar
           view={view}
+          teamCount={teamMembership?.count ?? null}
+          onTeam={() => setTeamDialogOpen(true)}
           onMenu={() =>
             setSidebarOpen(true)
           }
